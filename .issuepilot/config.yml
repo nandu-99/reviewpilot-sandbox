@@ -1,0 +1,9 @@
+repository: nandu-99/reviewpilot-sandbox
+projectDocument: PROJECT_CONTEXT.md
+issueTemplate: ISSUE_FORMAT.md
+managedLabel: issuepilot
+manualCompletionLabel: completed-manually
+
+team:
+  - github: nandu-99
+    role: javascript

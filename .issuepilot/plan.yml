@@ -1,0 +1,35 @@
+version: 3
+project: ReviewPilot Sandbox
+repository: nandu-99/reviewpilot-sandbox
+
+tasks:
+  - id: implement-task-status-formatter
+    title: Implement the Task Status Formatter
+    role: javascript
+    assignee: nandu-99
+    summary: Add the documented JavaScript task-status formatter with exact normalization, error behavior, and focused node:test coverage.
+    dependencies: []
+
+  - id: implement-task-progress-summary
+    title: Implement the Task Progress Summary
+    role: javascript
+    assignee: nandu-99
+    summary: Add a tested JavaScript utility that validates task statuses, returns counts for every supported status, and never mutates caller data.
+    dependencies:
+      - implement-task-status-formatter
+
+  - id: document-sandbox-workflow
+    title: Document the Sandbox Agent Workflow
+    role: javascript
+    assignee: nandu-99
+    summary: Add a beginner-friendly WORKFLOW.md explaining PR review, linked requirements, merged-PR task completion, duplicate prevention, manual completion, and cancellation blocking.
+    dependencies:
+      - implement-task-progress-summary
+
+  - id: add-sandbox-contributing-guide
+    title: Add the Sandbox Contributing Guide
+    role: javascript
+    assignee: nandu-99
+    summary: Add CONTRIBUTING.md explaining how to implement an IssuePilot task, validate it, open a linked PR, respond to ReviewPilot, and complete work correctly.
+    dependencies:
+      - document-sandbox-workflow
