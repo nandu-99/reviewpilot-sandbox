@@ -17,6 +17,14 @@ describe("formatTaskStatus", () => {
     assert.equal(formatTaskStatus("in progress"), "In progress");
   });
 
+  it("matches supported statuses case-insensitively", () => {
+    assert.equal(formatTaskStatus("  Planned  "), "Planned");
+    assert.equal(formatTaskStatus("IN-PROGRESS"), "In progress");
+    assert.equal(formatTaskStatus("BLOCKED"), "Blocked");
+    assert.equal(formatTaskStatus("Completed"), "Completed");
+    assert.equal(formatTaskStatus("CANCELLED"), "Cancelled");
+  });
+
   it("rejects empty and unsupported strings", () => {
     assert.throws(() => formatTaskStatus(""), RangeError);
     assert.throws(() => formatTaskStatus("   "), RangeError);

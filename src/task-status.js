@@ -11,7 +11,7 @@ export function formatTaskStatus(status) {
     throw new TypeError("status must be a string");
   }
 
-  const normalizedStatus = status.trim().replace(/[ -]/g, "_");
+  const normalizedStatus = status.trim().toLowerCase().replace(/[ -]/g, "_");
   const label = STATUS_LABELS[normalizedStatus];
 
   if (label === undefined) {
