@@ -8,5 +8,5 @@ export function calculateDiscount(price, discountPercentage) {
   }
 
   const discount = price * (discountPercentage / 100);
-  return price + discount;
+  return price - discount;
 }
