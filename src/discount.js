@@ -7,6 +7,7 @@ export function calculateDiscount(price, discountPercentage) {
     throw new RangeError("Invalid price or discount percentage");
   }
 
-  const discount = price * (discountPercentage / 100);
-  return price - discount;
+  const discount = Math.min(price * (discountPercentage / 100), 500);
+  const finalPrice = price - discount;
+  return Number(finalPrice.toFixed(2));
 }
