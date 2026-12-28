@@ -20,6 +20,7 @@ describe("calculateDiscount", () => {
   it("accepts both percentage boundaries", () => {
     assert.equal(calculateDiscount(100, 0), 100);
     assert.equal(calculateDiscount(100, 100), 0);
+    assert.equal(calculateDiscount(1000, 100), 500);
   });
 
   it("rejects negative prices and out-of-range percentages", () => {
