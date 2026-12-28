@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Review pull request
-        uses: nandu-99/reviewpilot@v1
+        uses: nandu-99/reviewpilot@cfaf42dc137ffa382a1b9979c7bcddcde085fd9f
         with:
           pr-url: ${{ github.event.pull_request.html_url || inputs.pr_url }}
           github-token: ${{ github.token }}
