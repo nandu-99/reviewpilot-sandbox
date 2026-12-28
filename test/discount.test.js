@@ -3,6 +3,10 @@ import { describe, it } from "node:test";
 import { calculateDiscount } from "../src/discount.js";
 
 describe("calculateDiscount", () => {
+  it("keeps a zero-priced item free after a discount", () => {
+    assert.equal(calculateDiscount(0, 25), 0);
+  });
+
   it("subtracts the percentage discount", () => {
     assert.equal(calculateDiscount(1000, 20), 800);
   });
